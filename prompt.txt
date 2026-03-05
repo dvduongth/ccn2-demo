@@ -1,0 +1,103 @@
+You are a senior HTML5 Canvas game engineer.
+Input GDD (authoritative):
+
+Use the mechanics described in ./DEMO/ GameDesignDocument.md GDD.md and TechnicalArchitectureDocument.md(CCN2).
+If any numeric values are missing in the GDD, choose reasonable defaults and put them in a CONFIG object in src/rules.js, and document them in README.md.
+Goal:
+Generate a playable client-only HTML5 demo at Folder ./DEMO/ (no server, no networking) that runs by opening index.html.
+Mode:
+Hotseat 2–4 players on the same device (one browser tab).
+Turn-based. Only the active player can interact.
+No accounts, no login, no matchmaking.
+Must-have mechanics (from ./DEMO/ GameDesignDocument.md and GDD.md):
+Board:
+40 tiles in a circular track.
+Safe zones at tiles 1, 11, 21, 31 (one per player color).
+Tile types: SAFE_ZONE, REWARD, LADDER, EMPTY.
+Kicking is blocked in SAFE_ZONE tiles.
+Players & tokens:
+2–4 players.
+2 tokens per player.
+Tokens start in their player’s safe zone tile.
+Turn sequence (local version of the GDD):
+WAIT_PLAYER -> ROLL_DICE -> MOVE -> LAND_RESOLUTION -> END_TURN -> next player
+Implement game states similar to: WAIT_PLAYER, ROLL_DICE, MOVE, EFFECT(optional), END_TURN, END_GAME.
+Dice:
+Support SINGLE (1d6) and DOUBLE (2d6) dice modes.
+Default mode: SINGLE.
+Provide a UI toggle in the setup screen to start the match in SINGLE or DOUBLE mode for all players (simplified).
+In DOUBLE mode: roll 2 dice; the active player chooses which die to use for the move (die A or die B). (Do NOT implement “use both dice” unless you have time.)
+If doubles (dieA == dieB), grant exactly 1 extra turn (maxExtraPerTurn = 1).
+Movement:
+After rolling, highlight valid destination tiles for each movable token.
+Player selects a token, then selects a destination tile.
+Move token along the circular path with a simple animation.
+Kicking:
+If a token lands on a tile occupied by an opponent token, kick the opponent token back to its safe zone.
+Do not kick if the landing tile is a SAFE_ZONE.
+Ladder points & win:
+Players compete to: 1. Accumulate 600 KC (Ladder Points) 2. Open their
+Gate 3. Enter their private Ladder Lane 4. Reach the Final Tile with
+exact dice roll
+First player to finish wins.
+Show ranking by ladder points on end screen.
+UI requirements (minimal but complete):
+Title screen: “CCN2 Hotseat Demo” + Start
+Setup screen:
+Choose number of players (2–4)
+Start match
+In-game HUD:
+Choose dice mode (SINGLE/DOUBLE) during playing game
+Current player indicator (color/name)
+Dice results
+Ladder points for all players
+“Switch Roll Dice” button (choose dice mode SINGLE/DOUBLE)
+“Roll Dice” button (only when allowed)
+“End Turn” only when state allows (or auto end after move)
+Extra turn indicator when granted
+End screen:
+Winner
+Ladder points table
+Restart button
+Tech constraints:
+Pure HTML/CSS/JS. No build tools. No external libraries.
+Canvas 2D rendering.
+Sử dụng nguồn tài nguyên ở thư mục ./clientccn2/res/ nếu cần thiết
+requestAnimationFrame loop with delta time.
+Fixed logical resolution (e.g., 1136x640) scaled to fit window.
+Deterministic restart (reset all state).
+Keyboard shortcuts:
+Space: roll dice (when allowed)
+Esc: open/close pause overlay
+F1: toggle debug overlay (FPS, state, current player, token positions)
+Project output:
+Provide full code for each file with this structure:
+index.html
+style.css
+src/main.js
+src/game.js
+src/board.js
+src/entities.js
+src/rules.js
+src/input.js
+src/ui.js
+src/utils.js
+README.md
+Documentation:
+Include a “GDD compliance checklist” mapping each required mechanic to file/function.
+Include at least 12 manual test cases (edge cases included).
+Include publishing instructions:
+GitHub Pages (exact git commands + settings)
+Alternative: Netlify drag-and-drop
+Important:
+Keep the code readable and modular.
+If you simplify any GDD mechanic, explicitly list it under “Out of scope / Simplifications” in README.md.
+Now produce:
+(1) a short plan,
+(2) the file tree,
+(3) then the full code for each file.
+
+“Chỉ tạo kế hoạch + file tree trước”
+Sau đó: “In code cho index.html + style.css”
+Tiếp: “In code cho src/*.js (mỗi lần 2–3 file)”
+Cuối: “In README.md”
